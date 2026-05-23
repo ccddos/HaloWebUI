@@ -6,7 +6,7 @@
 		"dev": "npm run sync:static && vite dev --host",
 		"dev:5050": "npm run sync:static && vite dev --port 5050",
 		"dev:full": "npm run pyodide:fetch && ENABLE_PYODIDE=true npm run sync:static && ENABLE_PYODIDE=true vite dev --host",
-		"build": "npm run sync:static && vite build",
+		"build": "npm run sync:static && npm run inject:config && vite build",
 		"build:full": "npm run pyodide:fetch && ENABLE_PYODIDE=true npm run sync:static && ENABLE_PYODIDE=true vite build",
 		"build:debug": "npm run sync:static && VITE_SOURCEMAP=true vite build",
 		"preview": "vite preview",
@@ -21,7 +21,8 @@
 		"i18n:parse": "i18next --config i18next-parser.config.ts && prettier --write \"src/lib/i18n/**/*.{js,json}\"",
 		"test:frontend": "vitest --passWithNoTests",
 		"pyodide:fetch": "node scripts/prepare-pyodide.js",
-		"sync:static": "node scripts/sync-static.js"
+		"sync:static": "node scripts/sync-static.js",
+		"inject:config": "node scripts/inject-config.js"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "3.2.2",
