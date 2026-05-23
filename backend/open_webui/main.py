@@ -1969,8 +1969,13 @@ def _get_user_tool_calling_mode(request: Request, user) -> str:
 @app.get("/api/config")
 async def get_app_config(request: Request):
     user = None
-    if "token" in request.cookies:
-        token = request.cookies.get("token")
+    # Support both cookie-based auth (monolithic) and Bearer token (decoupled frontend)
+    token = request.cookies.get("token")
+    if not token:
+        auth_header = request.headers.get("Authorization", "")
+        if auth_header.startswith("Bearer "):
+            token = auth_header[7:]
+    if token:
         try:
             data = decode_token(token)
         except Exception as e:
