@@ -42,27 +42,9 @@
 			title="Halo WebUI"
 			href="/opensearch.xml"
 		/>
-		<link
-			rel="preload"
-			href="/assets/fonts/HarmonyOS_SansSC_Regular.woff2"
-			as="font"
-			type="font/woff2"
-			crossorigin
-		/>
-		<link
-			rel="preload"
-			href="/assets/fonts/HarmonyOS_SansSC_Medium.woff2"
-			as="font"
-			type="font/woff2"
-			crossorigin
-		/>
-		<link
-			rel="preload"
-			href="/assets/fonts/HarmonyOS_SansSC_Bold.woff2"
-			as="font"
-			type="font/woff2"
-			crossorigin
-		/>
+		<!-- Runtime backend config: override BACKEND_URL to point to a separate backend server.
+		     Deployed via /static/config.js (not bundled, survives rebuilds). -->
+		<script src="/static/config.js"></script>
 		<script src="/static/loader.js" defer></script>
 
 		<script>

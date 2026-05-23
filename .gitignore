@@ -322,3 +322,4 @@ cypress/videos
 cypress/screenshots
 .vscode/settings.json
 nul
+static/static/config.js

@@ -2,9 +2,12 @@ import { browser } from '$app/environment';
 
 export const APP_NAME = 'Halo WebUI';
 
-// Use same-origin requests so Vite can proxy API/WebSocket calls in dev (see `vite.config.ts`).
+// Runtime backend URL — set window.__BACKEND_URL__ in /static/config.js for separate deployments.
+// Falls back to same-origin (empty string) for monolithic deployments.
 export const WEBUI_HOSTNAME = browser ? `${location.hostname}` : '';
-export const WEBUI_BASE_URL = ``;
+export const WEBUI_BASE_URL = browser
+	? ((window as any).__BACKEND_URL__ ?? '').replace(/\/$/, '')
+	: '';
 export const WEBUI_API_BASE_URL = `${WEBUI_BASE_URL}/api/v1`;
 
 export const OLLAMA_API_BASE_URL = `${WEBUI_BASE_URL}/ollama`;
